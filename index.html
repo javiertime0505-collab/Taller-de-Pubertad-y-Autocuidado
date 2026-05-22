@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floreciendo Juntas - Taller de Pubertad Femenina</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter para un diseño moderno y legible -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos atractivos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        bloom: {
+                            50: '#faf5ff',
+                            100: '#f3e8ff',
+                            200: '#e9d5ff',
+                            300: '#d8b4fe',
+                            400: '#c084fc',
+                            500: '#a855f7',
+                            600: '#9333ea',
+                            pink: '#fdf2f8',
+                            pinkDark: '#db2777',
+                            accent: '#2dd4bf',
+                            accentDark: '#0f766e'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados y animaciones */
+        .glow-hover:hover {
+            box-shadow: 0 10px 25px -5px rgba(168, 85, 247, 0.4);
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+        .tab-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Custom scrollbar para una estética más prolija */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f3e8ff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c084fc;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a855f7;
+        }
+    </style>
+</head>
+<body class="bg-bloom-50 text-gray-800 font-sans min-h-screen flex flex-col antialiased">
+
+    <!-- Encabezado / Nav -->
+    <header class="bg-white border-b border-purple-100 sticky top-0 z-50 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-gradient-to-tr from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white shadow-md">
+                    <i class="fa-solid fa-seedling text-2xl animate-bounce"></i>
+                </div>
+                <div>
+                    <h1 class="font-display text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">Floreciendo Juntas</h1>
+                    <p class="text-xs text-purple-500 font-medium tracking-wider uppercase">Taller de Pubertad y Autocuidado</p>
+                </div>
+            </div>
+            
+            <!-- Menú de navegación móvil y desktop -->
+            <nav class="hidden md:flex space-x-1 lg:space-x-2 bg-purple-50 p-1.5 rounded-full border border-purple-100">
+                <button onclick="switchTab('inicio')" id="nav-inicio" class="tab-btn px-4 py-2 rounded-full text-sm font-semibold text-purple-700 bg-white shadow-sm transition-all duration-200">
+                    <i class="fa-solid fa-home mr-1.5"></i>Inicio
+                </button>
+                <button onclick="switchTab('cambios')" id="nav-cambios" class="tab-btn px-4 py-2 rounded-full text-sm font-semibold text-gray-600 hover:text-purple-700 hover:bg-purple-100 transition-all duration-200">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Mis Cambios
+                </button>
+                <button onclick="switchTab('cuerpo')" id="nav-cuerpo" class="tab-btn px-4 py-2 rounded-full text-sm font-semibold text-gray-600 hover:text-purple-700 hover:bg-purple-100 transition-all duration-200">
+                    <i class="fa-solid fa-child-dress mr-1.5"></i>Mi Cuerpo
+                </button>
+                <button onclick="switchTab('higiene')" id="nav-higiene" class="tab-btn px-4 py-2 rounded-full text-sm font-semibold text-gray-600 hover:text-purple-700 hover:bg-purple-100 transition-all duration-200">
+                    <i class="fa-solid fa-sparkles mr-1.5"></i>Higiene y Cuidado
+                </button>
+                <button onclick="switchTab('juegos')" id="nav-juegos" class="tab-btn px-4 py-2 rounded-full text-sm font-semibold text-gray-600 hover:text-purple-700 hover:bg-purple-100 transition-all duration-200">
+                    <i class="fa-solid fa-gamepad mr-1.5"></i>Zona de Juegos
+                </button>
+            </nav>
+
+            <div class="md:hidden">
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="text-purple-600 p-2 focus:outline-none focus:ring-2 focus:ring-purple-300 rounded-lg">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-purple-100 px-4 py-3 space-y-1 shadow-lg">
+            <button onclick="switchTab('inicio'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold text-purple-700 hover:bg-purple-50 flex items-center">
+                <i class="fa-solid fa-home w-6"></i>Inicio
+            </button>
+            <button onclick="switchTab('cambios'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold text-gray-600 hover:text-purple-700 hover:bg-purple-50 flex items-center">
+                <i class="fa-solid fa-wand-magic-sparkles w-6"></i>Mis Cambios
+            </button>
+            <button onclick="switchTab('cuerpo'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold text-gray-600 hover:text-purple-700 hover:bg-purple-50 flex items-center">
+                <i class="fa-solid fa-child-dress w-6"></i>Mi Cuerpo
+            </button>
+            <button onclick="switchTab('higiene'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold text-gray-600 hover:text-purple-700 hover:bg-purple-50 flex items-center">
+                <i class="fa-solid fa-sparkles w-6"></i>Higiene y Cuidado
+            </button>
+            <button onclick="switchTab('juegos'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold text-gray-600 hover:text-purple-700 hover:bg-purple-50 flex items-center">
+                <i class="fa-solid fa-gamepad w-6"></i>Zona de Juegos
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- PESTAÑA: INICIO -->
+        <section id="tab-inicio" class="tab-content space-y-12 animate-fade-in">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-r from-purple-500 via-pink-500 to-rose-400 rounded-3xl p-8 md:p-12 text-white shadow-xl relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-white/10 rounded-full blur-2xl"></div>
+                <div class="absolute -left-10 -top-10 w-48 h-48 bg-purple-600/20 rounded-full blur-2xl"></div>
+                
+                <div class="relative z-10 max-w-2xl space-y-4">
+                    <span class="bg-white/20 text-white text-xs font-bold tracking-widest uppercase px-3.5 py-1 rounded-full border border-white/10">¡Hola! Bienvenida a tu espacio</span>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold leading-tight">Tu cuerpo está cambiando, y es algo maravilloso.</h2>
+                    <p class="text-lg text-purple-50 opacity-95">La pubertad es el viaje en el que tu cuerpo y tu mente se preparan para el futuro. Aquí aprenderás que cada cambio tiene un propósito, que eres única y que no estás sola en esto.</p>
+                    <div class="flex flex-wrap gap-3 pt-4">
+                        <button onclick="switchTab('cambios')" class="bg-white text-purple-700 hover:bg-purple-50 font-bold px-6 py-3 rounded-full shadow-md transition-all duration-200 transform hover:scale-105">
+                            <i class="fa-solid fa-book-open mr-2"></i>Comenzar Exploración
+                        </button>
+                        <button onclick="switchTab('juegos')" class="bg-purple-700/30 border border-white/20 text-white hover:bg-purple-700/40 font-bold px-6 py-3 rounded-full transition-all duration-200">
+                            <i class="fa-solid fa-circle-play mr-2"></i>Ir a los Juegos
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ¿Qué es la Pubertad? Tarjetas Dinámicas -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-2xl border border-purple-100 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 bg-pink-100 text-pink-500 rounded-xl flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-gray-800 mb-2">Cambios Emocionales</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Es normal sentir que tus emociones son una montaña rusa. Las hormonas están redecorando tu cerebro y tu sensibilidad.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-purple-100 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 bg-purple-100 text-purple-500 rounded-xl flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-dna"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-gray-800 mb-2">Desarrollo Corporal</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Tu cuerpo crece a su propio ritmo. El busto, las caderas, el vello y la menstruación son señales de salud y evolución.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-purple-100 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-xl flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-gray-800 mb-2">Amor y Respeto</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Aprender a cuidar tu cuerpo con la higiene correcta y respetarte a ti misma es el acto de amor propio más grande.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PESTAÑA: MIS CAMBIOS -->
+        <section id="tab-cambios" class="tab-content hidden space-y-12 animate-fade-in">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-pink-600 font-bold text-xs uppercase tracking-widest bg-pink-50 border border-pink-200 px-3 py-1 rounded-full">Etapas & Evolución</span>
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-900">¿Qué pasa exactamente en la pubertad?</h2>
+                <p class="text-gray-600">La pubertad suele empezar entre los 8 y los 13 años. Durante esta época, tu cerebro envía señales hormonales que despiertan cambios físicos y emocionales fantásticos.</p>
+            </div>
+
+            <!-- Grid de cambios interactivos -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Cambios Físicos -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-purple-100 shadow-sm space-y-6">
+                    <h3 class="font-display text-2xl font-bold text-purple-900 flex items-center">
+                        <i class="fa-solid fa-arrows-up-to-line mr-3 text-purple-500"></i>Cambios Físicos
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-purple-50 rounded-2xl flex items-start space-x-3">
+                            <div class="bg-purple-200 text-purple-700 w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">Estirón de Crecimiento</h4>
+                                <p class="text-gray-600 text-xs mt-1">De pronto tus pantalones favoritos te quedan cortos. Es normal crecer varios centímetros muy rápido.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-purple-50 rounded-2xl flex items-start space-x-3">
+                            <div class="bg-purple-200 text-purple-700 w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">El "Botón" Mamario</h4>
+                                <p class="text-gray-600 text-xs mt-1">Tus pechos comienzan a crecer. Puede empezar con un pequeño bultito sensible debajo del pezón. Es totalmente normal que uno crezca más rápido que el otro.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-purple-50 rounded-2xl flex items-start space-x-3">
+                            <div class="bg-purple-200 text-purple-700 w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">Aparición de Vello</h4>
+                                <p class="text-gray-600 text-xs mt-1">Crece vello nuevo en el pubis y en las axilas. Primero es suave y luego se vuelve más grueso. ¡Su función es proteger tu piel!</p>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-purple-50 rounded-2xl flex items-start space-x-3">
+                            <div class="bg-purple-200 text-purple-700 w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">4</div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">Olor Corporal y Acné</h4>
+                                <p class="text-gray-600 text-xs mt-1">Tus glándulas sudoríparas producen más aceites. Por eso sudas un poco más y pueden salir granitos en la cara. Lavarte suavemente ayuda mucho.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cambios Emocionales -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-pink-100 shadow-sm space-y-6">
+                    <h3 class="font-display text-2xl font-bold text-pink-900 flex items-center">
+                        <i class="fa-solid fa-face-laugh-beam mr-3 text-pink-500"></i>Mente y Emociones
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-pink-50/70 rounded-2xl flex items-start space-x-3">
+                            <div class="bg-pink-200 text-pink-700 w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0"><i class="fa-solid fa-cloud-sun"></i></div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">Montaña Rusa Emocional</h4>
+                                <p class="text-gray-600 text-xs mt-1">¿Un momento estás feliz y al siguiente quieres llorar? No te asustes, tus hormonas (estrógenos y progesterona) están adaptándose. Respirar hondo y escribir tus sentimientos ayuda.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-pink-50/70 rounded-2xl flex items-start space-x-3">
+                            <div class="bg-pink-200 text-pink-700 w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0"><i class="fa-solid fa-user-shield"></i></div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">Búsqueda de Identidad y Privacidad</h4>
+                                <p class="text-gray-600 text-xs mt-1">Empiezas a desear más tiempo a solas y a valorar enormemente el apoyo de tus amigas. Es la transición natural para descubrir quién eres.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-pink-50/70 rounded-2xl flex items-start space-x-3">
+                            <div class="bg-pink-200 text-pink-700 w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0"><i class="fa-solid fa-eye"></i></div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">Autoconciencia</h4>
+                                <p class="text-gray-600 text-xs mt-1">Puedes volverte más crítica con tu cuerpo o preocuparte por el "qué dirán". Recuerda: todos los cuerpos saludables son diferentes, ¡y no hay una sola forma correcta de crecer!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nota de Amor Propio y Aceptación -->
+            <div class="bg-gradient-to-tr from-purple-100 to-pink-100 rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <h3 class="font-display text-xl md:text-2xl font-bold text-purple-900">Cada flor florece en su momento</h3>
+                    <p class="text-purple-800 text-sm">No te compares con tus compañeras de clase o amigas. Algunas empiezan la pubertad a los 9 años y otras a los 13 o 14. ¡Ambas situaciones son totalmente sanas y normales! Respeta tu proceso único.</p>
+                </div>
+                <div class="flex-shrink-0">
+                    <div class="bg-white p-4 rounded-2xl shadow-sm text-center">
+                        <span class="text-3xl">🌸</span>
+                        <p class="text-[10px] text-purple-500 font-bold uppercase mt-1">¡Ámate a ti misma!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PESTAÑA: MI CUERPO (ÓRGANOS SEXUALES) -->
+        <section id="tab-cuerpo" class="tab-content hidden space-y-12 animate-fade-in">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-teal-600 font-bold text-xs uppercase tracking-widest bg-teal-50 border border-teal-200 px-3 py-1 rounded-full">Anatomía Interactiva</span>
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-900">Conociendo mi cuerpo por dentro y por fuera</h2>
+                <p class="text-gray-600">Entender cómo funciona nuestro cuerpo nos quita el miedo. Explora las vistas interna y externa de tus órganos sexuales haciendo clic en las diferentes partes señaladas.</p>
+            </div>
+
+            <!-- Contenedor del Explorador -->
+            <div class="bg-white rounded-3xl border border-purple-100 shadow-md overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <!-- Panel de Selección de Vista -->
+                <div class="lg:col-span-4 bg-purple-50 p-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-purple-100">
+                    <div class="space-y-4">
+                        <h3 class="font-display text-lg font-bold text-purple-900">Elige una perspectiva:</h3>
+                        <div class="grid grid-cols-2 lg:grid-cols-1 gap-2">
+                            <button id="btn-vista-externa" onclick="switchAnatomyView('externa')" class="px-4 py-3 rounded-xl font-bold text-sm flex items-center justify-center lg:justify-start gap-2 bg-purple-600 text-white shadow-sm transition-all duration-200">
+                                <i class="fa-solid fa-circle-dot"></i> Vista Externa (Vulva)
+                            </button>
+                            <button id="btn-vista-interna" onclick="switchAnatomyView('interna')" class="px-4 py-3 rounded-xl font-bold text-sm flex items-center justify-center lg:justify-start gap-2 bg-white text-purple-700 hover:bg-purple-100 transition-all duration-200">
+                                <i class="fa-solid fa-arrows-to-eye"></i> Vista Interna
+                            </button>
+                        </div>
+                        <p class="text-xs text-purple-600 leading-relaxed pt-2">
+                            *Nota: Es importante usar los nombres científicos correctos de las partes de nuestro cuerpo sin vergüenza. ¡Son parte de nosotras!
+                        </p>
+                    </div>
+                    
+                    <div class="mt-6 pt-4 border-t border-purple-200/50 hidden lg:block">
+                        <div class="flex items-center gap-2 text-xs font-semibold text-purple-800">
+                            <i class="fa-solid fa-info-circle text-sm text-purple-500"></i>
+                            <span>Haz clic en los puntos interactivos del dibujo para leer la información.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visor Gráfico SVG -->
+                <div class="lg:col-span-4 p-8 flex items-center justify-center bg-white min-h-[300px] relative">
+                    <!-- Vista Externa (Vulva) -->
+                    <div id="anatomy-externa" class="w-full max-w-[280px] h-[280px] relative">
+                        <svg viewBox="0 0 200 200" class="w-full h-full text-pink-300">
+                            <!-- Base de la vulva simplificada y elegante -->
+                            <path d="M 100 20 C 50 80, 50 140, 100 180 C 150 140, 150 80, 100 20 Z" fill="#fff1f2" stroke="#fda4af" stroke-width="2"/>
+                            <!-- Labios mayores -->
+                            <path d="M 100 35 C 70 80, 70 135, 100 165 C 130 135, 130 80, 100 35 Z" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="2,2"/>
+                            <!-- Labios menores -->
+                            <path d="M 100 50 C 85 80, 85 125, 100 150 C 115 125, 115 80, 100 50 Z" fill="#fecdd3" stroke="#e11d48" stroke-width="1"/>
+                            <!-- Clítoris -->
+                            <circle cx="100" cy="55" r="5" fill="#db2777" class="animate-pulse"/>
+                            <!-- Uretra -->
+                            <circle cx="100" cy="80" r="3" fill="#9333ea"/>
+                            <!-- Abertura vaginal -->
+                            <ellipse cx="100" cy="115" rx="8" ry="14" fill="#9d174d" opacity="0.8"/>
+                        </svg>
+
+                        <!-- Puntos Interactivos (Hotspots) -->
+                        <button onclick="highlightAnatomy('clitoris')" class="absolute top-[26%] left-[47%] w-5 h-5 bg-pink-500 hover:bg-pink-600 text-white rounded-full flex items-center justify-center text-[10px] font-bold shadow-md hover:scale-110 transition-transform">1</button>
+                        <button onclick="highlightAnatomy('labios')" class="absolute top-[50%] left-[28%] w-5 h-5 bg-pink-500 hover:bg-pink-600 text-white rounded-full flex items-center justify-center text-[10px] font-bold shadow-md hover:scale-110 transition-transform">2</button>
+                        <button onclick="highlightAnatomy('uretra')" class="absolute top-[39%] left-[47%] w-5 h-5 bg-pink-500 hover:bg-pink-600 text-white rounded-full flex items-center justify-center text-[10px] font-bold shadow-md hover:scale-110 transition-transform">3</button>
+                        <button onclick="highlightAnatomy('vagina_ext')" class="absolute top-[56%] left-[47%] w-5 h-5 bg-pink-500 hover:bg-pink-600 text-white rounded-full flex items-center justify-center text-[10px] font-bold shadow-md hover:scale-110 transition-transform">4</button>
+                    </div>
+
+                    <!-- Vista Interna (Útero, Ovarios...) -->
+                    <div id="anatomy-interna" class="w-full max-w-[280px] h-[280px] relative hidden">
+                        <svg viewBox="0 0 200 200" class="w-full h-full">
+                            <!-- Vagina canal -->
+                            <path d="M 85 180 Q 100 130 115 180" fill="none" stroke="#db2777" stroke-width="16" stroke-linecap="round"/>
+                            <!-- Útero cuerpo -->
+                            <path d="M 70 100 Q 100 60 130 100 C 130 130, 70 130, 70 100 Z" fill="#ffe4e6" stroke="#db2777" stroke-width="2"/>
+                            <!-- Endometrio (Capa interna) -->
+                            <path d="M 80 100 Q 100 80 120 100 C 120 115, 80 115, 80 100 Z" fill="#f43f5e" opacity="0.6"/>
+                            <!-- Trompas de Falopio izquierda y derecha -->
+                            <path d="M 72 95 Q 40 70 20 100" fill="none" stroke="#db2777" stroke-width="4"/>
+                            <path d="M 128 95 Q 160 70 180 100" fill="none" stroke="#db2777" stroke-width="4"/>
+                            <!-- Ovarios -->
+                            <ellipse cx="20" cy="100" rx="10" ry="7" fill="#f87171" stroke="#dc2626" stroke-width="1.5"/>
+                            <ellipse cx="180" cy="100" rx="10" ry="7" fill="#f87171" stroke="#dc2626" stroke-width="1.5"/>
+                        </svg>
+
+                        <!-- Puntos Interactivos (Hotspots) -->
+                        <button onclick="highlightAnatomy('ovarios')" class="absolute top-[48%] left-[4%] w-5 h-5 bg-purple-500 hover:bg-purple-600 text-white rounded-full flex items-center justify-center text-[10px] font-bold shadow-md hover:scale-110 transition-transform">1</button>
+                        <button onclick="highlightAnatomy('trompas')" class="absolute top-[32%] left-[25%] w-5 h-5 bg-purple-500 hover:bg-purple-600 text-white rounded-full flex items-center justify-center text-[10px] font-bold shadow-md hover:scale-110 transition-transform">2</button>
+                        <button onclick="highlightAnatomy('utero')" class="absolute top-[48%] left-[47%] w-5 h-5 bg-purple-500 hover:bg-purple-600 text-white rounded-full flex items-center justify-center text-[10px] font-bold shadow-md hover:scale-110 transition-transform">3</button>
+                        <button onclick="highlightAnatomy('endometrio')" class="absolute top-[56%] left-[47%] w-5 h-5 bg-purple-500 hover:bg-purple-600 text-white rounded-full flex items-center justify-center text-[10px] font-bold shadow-md hover:scale-110 transition-transform">4</button>
+                        <button onclick="highlightAnatomy('vagina_int')" class="absolute top-[82%] left-[47%] w-5 h-5 bg-purple-500 hover:bg-purple-600 text-white rounded-full flex items-center justify-center text-[10px] font-bold shadow-md hover:scale-110 transition-transform">5</button>
+                    </div>
+                </div>
+
+                <!-- Panel de Detalle Informativo -->
+                <div class="lg:col-span-4 p-6 bg-purple-50/50 flex flex-col justify-center">
+                    <div id="anatomy-info-default" class="text-center space-y-3">
+                        <span class="text-4xl">💡</span>
+                        <h4 class="font-bold text-purple-900">¡Explora el gráfico!</h4>
+                        <p class="text-xs text-gray-600">Haz clic en cualquiera de los números rosas o morados del diagrama para saber cómo se llama cada parte y para qué sirve de forma clara y respetuosa.</p>
+                    </div>
+
+                    <div id="anatomy-info-display" class="hidden space-y-3 animate-fade-in">
+                        <span id="anatomy-icon" class="inline-flex items-center justify-center w-10 h-10 bg-pink-100 text-pink-600 rounded-full font-bold">1</span>
+                        <h4 id="anatomy-title" class="font-display font-bold text-lg text-purple-900">Nombre del Órgano</h4>
+                        <p id="anatomy-desc" class="text-sm text-gray-700 leading-relaxed">Explicación clara e informativa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PESTAÑA: HIGIENE Y CUIDADO -->
+        <section id="tab-higiene" class="tab-content hidden space-y-12 animate-fade-in">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-purple-600 font-bold text-xs uppercase tracking-widest bg-purple-50 border border-purple-200 px-3 py-1 rounded-full">Hábitos Saludables</span>
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-900">¿Cómo cuidar mi salud íntima?</h2>
+                <p class="text-gray-600">Aprender hábitos sencillos de higiene genital nos ayuda a sentirnos frescas, seguras y a prevenir molestas infecciones.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Reglas de Oro de la Higiene Femenina -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-purple-100 shadow-sm space-y-6">
+                    <h3 class="font-display text-2xl font-bold text-purple-900 flex items-center">
+                        <i class="fa-solid fa-clipboard-check mr-3 text-emerald-500"></i>Pasos para una Higiene Sana
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <i class="fa-solid fa-droplet text-purple-500 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">Lava solo la parte externa (Vulva)</h4>
+                                <p class="text-gray-600 text-xs mt-0.5">La vagina (conducto interno) tiene su propio mecanismo de limpieza. Solo necesitas lavar la vulva (externa) con agua tibia y jabón neutro, ¡nada de duchas internas!</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fa-solid fa-arrows-left-right text-purple-500 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">Límpiate de adelante hacia atrás</h4>
+                                <p class="text-gray-600 text-xs mt-0.5">Al ir al baño, límpiate siempre en esta dirección. Esto evita que las bacterias del área del ano se trasladen a la uretra o vagina, evitando infecciones.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fa-solid fa-shirt text-purple-500 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">Ropa interior de algodón</h4>
+                                <p class="text-gray-600 text-xs mt-0.5">El algodón permite que tu piel "respire". Evita los materiales sintéticos apretados por mucho tiempo, ya que retienen calor y humedad.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-500 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">Evita perfumes y desodorantes íntimos</h4>
+                                <p class="text-gray-600 text-xs mt-0.5">El cuerpo sano tiene un olor natural. Los productos con perfumes artificiales alteran la flora bacteriana saludable de tu zona íntima y pueden causar irritación.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- El Ciclo Menstrual y su Higiene -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-pink-100 shadow-sm space-y-6">
+                    <h3 class="font-display text-2xl font-bold text-pink-900 flex items-center">
+                        <i class="fa-solid fa-calendar-check mr-3 text-pink-500"></i>Menstruación y Opciones de Cuidado
+                    </h3>
+                    <p class="text-gray-600 text-sm">Cuando te llega el período (o regla), debes cambiar tus productos higiénicos con frecuencia para sentirte cómoda y limpia:</p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-pink-50/50 p-4 rounded-2xl border border-pink-100 text-center">
+                            <span class="text-2xl">🩸</span>
+                            <h4 class="font-bold text-gray-800 text-xs mt-2">Toallas Sanitarias</h4>
+                            <p class="text-[10px] text-gray-500 mt-1">Se adhieren a tu calzón. Cámbialas cada 4 a 6 horas máximo.</p>
+                        </div>
+                        <div class="bg-pink-50/50 p-4 rounded-2xl border border-pink-100 text-center">
+                            <span class="text-2xl">🧪</span>
+                            <h4 class="font-bold text-gray-800 text-xs mt-2">Tampones</h4>
+                            <p class="text-[10px] text-gray-500 mt-1">Se colocan de manera interna. Deben cambiarse cada 4 u 8 horas máximo.</p>
+                        </div>
+                        <div class="bg-pink-50/50 p-4 rounded-2xl border border-pink-100 text-center">
+                            <span class="text-2xl">🍷</span>
+                            <h4 class="font-bold text-gray-800 text-xs mt-2">Copa Menstrual</h4>
+                            <p class="text-[10px] text-gray-500 mt-1">De silicona suave, es reutilizable. Puede usarse hasta por 12 horas consecutivas.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-teal-50 border border-teal-100 rounded-2xl">
+                        <h4 class="font-bold text-teal-900 text-xs flex items-center mb-1">
+                            <i class="fa-solid fa-heart-circle-check mr-1.5 text-teal-600 text-sm"></i>¿Cuándo consultar con un doctor o adulto de confianza?
+                        </h4>
+                        <p class="text-teal-800 text-[11px] leading-relaxed">
+                            Si notas dolores extremadamente fuertes que no te permiten levantarte, flujo de color amarillo/verde con mal olor, picazón intensa o ardor constante, es bueno decírselo a tu mamá, papá o médica. ¡Es normal ir al doctor por esto!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PESTAÑA: ZONA DE JUEGOS -->
+        <section id="tab-juegos" class="tab-content hidden space-y-12 animate-fade-in">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-indigo-600 font-bold text-xs uppercase tracking-widest bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full">¡Aprende Jugando!</span>
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-900">Desafíos y Actividades Interactivas</h2>
+                <p class="text-gray-600">Pon a prueba todo lo que has aprendido. Diviértete con nuestros tres divertidos juegos interactivos sobre la pubertad y el autocuidado.</p>
+            </div>
+
+            <!-- Menú de Selección de Juego -->
+            <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="selectGame('game-mitos')" id="btn-game-mitos" class="game-selector-btn px-6 py-3 rounded-full font-bold text-sm bg-indigo-600 text-white shadow-md transition-all">
+                    <i class="fa-solid fa-lightbulb mr-1.5"></i>Mito o Realidad
+                </button>
+                <button onclick="selectGame('game-kit')" id="btn-game-kit" class="game-selector-btn px-6 py-3 rounded-full font-bold text-sm bg-white text-indigo-700 hover:bg-indigo-50 border border-indigo-100 transition-all">
+                    <i class="fa-solid fa-suitcase-rolling mr-1.5"></i>Arma tu Kit de Cuidado
+                </button>
+                <button onclick="selectGame('game-trivia')" id="btn-game-trivia" class="game-selector-btn px-6 py-3 rounded-full font-bold text-sm bg-white text-indigo-700 hover:bg-indigo-50 border border-indigo-100 transition-all">
+                    <i class="fa-solid fa-trophy mr-1.5"></i>Trivia del Autoconocimiento
+                </button>
+            </div>
+
+            <!-- JUEGO 1: Mito o Realidad -->
+            <div id="container-game-mitos" class="game-container max-w-2xl mx-auto bg-white p-6 md:p-8 rounded-3xl border border-indigo-100 shadow-md space-y-6">
+                <div class="text-center space-y-2">
+                    <h3 class="font-display text-2xl font-bold text-indigo-950">Mito o Realidad</h3>
+                    <p class="text-xs text-indigo-600">Lee la afirmación en la tarjeta y decide si es un mito o una verdad científica.</p>
+                </div>
+
+                <!-- Tarjeta de Juego -->
+                <div class="bg-indigo-50/50 rounded-2xl p-6 md:p-8 border border-indigo-100 min-h-[180px] flex flex-col justify-center items-center text-center relative overflow-hidden">
+                    <div class="absolute top-4 right-4 bg-indigo-200 text-indigo-700 text-xs font-bold px-2 py-1 rounded-md">
+                        Pregunta <span id="mito-current-num">1</span> de 5
+                    </div>
+                    
+                    <p id="mito-question-text" class="text-gray-800 font-medium text-lg max-w-md">Cargando afirmación...</p>
+                </div>
+
+                <!-- Botones de Acción -->
+                <div id="mito-action-buttons" class="grid grid-cols-2 gap-4">
+                    <button onclick="checkMitoAnswer(false)" class="bg-red-500 hover:bg-red-600 text-white font-bold py-4 px-6 rounded-2xl shadow-sm text-center transition transform active:scale-95">
+                        <i class="fa-solid fa-circle-xmark text-xl block mb-1"></i> Es un Mito
+                    </button>
+                    <button onclick="checkMitoAnswer(true)" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 px-6 rounded-2xl shadow-sm text-center transition transform active:scale-95">
+                        <i class="fa-solid fa-circle-check text-xl block mb-1"></i> Es una Realidad
+                    </button>
+                </div>
+
+                <!-- Retroalimentación / Feedback -->
+                <div id="mito-feedback-box" class="hidden bg-purple-50 p-5 rounded-2xl border border-purple-100 animate-fade-in space-y-3">
+                    <div class="flex items-center space-x-2">
+                        <span id="mito-feedback-icon" class="text-2xl">🎉</span>
+                        <h4 id="mito-feedback-title" class="font-bold text-sm">¡Correcto!</h4>
+                    </div>
+                    <p id="mito-feedback-desc" class="text-xs text-gray-700 leading-relaxed"></p>
+                    <button onclick="nextMitoQuestion()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-xl text-sm transition mt-2">
+                        Siguiente Afirmación <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- Resumen Final -->
+                <div id="mito-final-score" class="hidden text-center space-y-4 py-4 animate-fade-in">
+                    <span class="text-5xl">🏆</span>
+                    <h4 class="font-display text-2xl font-bold text-indigo-900">¡Reto Completado!</h4>
+                    <p class="text-sm text-gray-600">Has respondido correctamente a <span id="mito-correct-count" class="font-bold text-indigo-600">0</span> de 5 afirmaciones.</p>
+                    <button onclick="restartMitoGame()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl text-sm transition">
+                        Volver a Jugar
+                    </button>
+                </div>
+            </div>
+
+            <!-- JUEGO 2: Arma tu Kit de Autocuidado -->
+            <div id="container-game-kit" class="game-container hidden max-w-4xl mx-auto bg-white p-6 md:p-8 rounded-3xl border border-indigo-100 shadow-md space-y-6">
+                <div class="text-center space-y-2">
+                    <h3 class="font-display text-2xl font-bold text-indigo-950">Arma tu Kit de Autocuidado</h3>
+                    <p class="text-xs text-indigo-600">Haz clic en los elementos que deberías (o NO deberías) incluir en tu cartera o bolso para estar siempre preparada e higiénica. ¡Te diremos por qué!</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Lista de elementos para seleccionar -->
+                    <div class="lg:col-span-7 grid grid-cols-2 gap-3">
+                        <button onclick="toggleKitItem('toallita')" class="kit-item-btn p-3 bg-purple-50 hover:bg-purple-100 rounded-2xl border-2 border-transparent text-left transition flex items-center space-x-3">
+                            <span class="text-2xl">🩸</span>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-xs">Toallas Sanitarias</h4>
+                                <p class="text-[9px] text-purple-600">Menstruación</p>
+                            </div>
+                        </button>
+                        <button onclick="toggleKitItem('jabon')" class="kit-item-btn p-3 bg-purple-50 hover:bg-purple-100 rounded-2xl border-2 border-transparent text-left transition flex items-center space-x-3">
+                            <span class="text-2xl">🧼</span>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-xs">Jabón Neutro</h4>
+                                <p class="text-[9px] text-purple-600">Limpieza externa</p>
+                            </div>
+                        </button>
+                        <button onclick="toggleKitItem('desodorante')" class="kit-item-btn p-3 bg-purple-50 hover:bg-purple-100 rounded-2xl border-2 border-transparent text-left transition flex items-center space-x-3">
+                            <span class="text-2xl">🧴</span>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-xs">Desodorante suave</h4>
+                                <p class="text-[9px] text-purple-600">Control de olor</p>
+                            </div>
+                        </button>
+                        <button onclick="toggleKitItem('perfume')" class="kit-item-btn p-3 bg-purple-50 hover:bg-purple-100 rounded-2xl border-2 border-transparent text-left transition flex items-center space-x-3">
+                            <span class="text-2xl">🧪</span>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-xs">Perfumes Íntimos</h4>
+                                <p class="text-[9px] text-purple-600">Aromas fuertes</p>
+                            </div>
+                        </button>
+                        <button onclick="toggleKitItem('agua')" class="kit-item-btn p-3 bg-purple-50 hover:bg-purple-100 rounded-2xl border-2 border-transparent text-left transition flex items-center space-x-3">
+                            <span class="text-2xl">💧</span>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-xs">Botella de Agua</h4>
+                                <p class="text-[9px] text-purple-600">Hidratación</p>
+                            </div>
+                        </button>
+                        <button onclick="toggleKitItem('pantypack')" class="kit-item-btn p-3 bg-purple-50 hover:bg-purple-100 rounded-2xl border-2 border-transparent text-left transition flex items-center space-x-3">
+                            <span class="text-2xl">👙</span>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-xs">Calzón extra</h4>
+                                <p class="text-[9px] text-purple-600">Por emergencias</p>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Representación Visual del Neceser / Pouch -->
+                    <div class="lg:col-span-5 bg-indigo-50/50 p-6 rounded-2xl border border-indigo-100 flex flex-col justify-between space-y-4">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-indigo-200 text-indigo-700 rounded-full flex items-center justify-center mx-auto text-3xl mb-2">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-sm text-indigo-900">Tu Bolso de Autocuidado</h4>
+                            <div id="kit-status" class="text-xs text-gray-500 mt-1">Vacío. Elige elementos a la izquierda.</div>
+                        </div>
+
+                        <!-- Lista visual rápida de elementos metidos -->
+                        <div id="kit-bag-items" class="flex flex-wrap justify-center gap-2"></div>
+
+                        <!-- Explicación del último elemento clickeado -->
+                        <div id="kit-info-box" class="hidden bg-white p-3 rounded-xl border border-indigo-100 text-[11px] text-gray-700 animate-fade-in">
+                            <h5 id="kit-info-title" class="font-bold mb-1">Nombre</h5>
+                            <p id="kit-info-desc">Descripción detallada.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JUEGO 3: Trivia del Autoconocimiento -->
+            <div id="container-game-trivia" class="game-container hidden max-w-2xl mx-auto bg-white p-6 md:p-8 rounded-3xl border border-indigo-100 shadow-md space-y-6">
+                <div class="text-center space-y-2">
+                    <h3 class="font-display text-2xl font-bold text-indigo-950">Trivia del Autoconocimiento</h3>
+                    <p class="text-xs text-indigo-600">Responde las preguntas y conviértete en una experta de tu propio cuerpo.</p>
+                </div>
+
+                <!-- Pregunta e índice de progreso -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between text-xs font-semibold text-indigo-500">
+                        <span>PUNTOS: <span id="trivia-points" class="font-bold">0</span></span>
+                        <span>Pregunta <span id="trivia-current-num">1</span> de 5</span>
+                    </div>
+
+                    <div class="h-2 bg-indigo-100 rounded-full overflow-hidden">
+                        <div id="trivia-progress-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 20%"></div>
+                    </div>
+
+                    <p id="trivia-question-text" class="text-gray-800 font-bold text-lg">Cargando pregunta...</p>
+
+                    <!-- Opciones de respuesta -->
+                    <div id="trivia-options" class="flex flex-col gap-2 pt-2">
+                        <!-- Botones de opción inyectados dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Retroalimentación de la pregunta -->
+                <div id="trivia-feedback-box" class="hidden bg-purple-50 p-4 rounded-2xl border border-purple-100 animate-fade-in space-y-2">
+                    <p id="trivia-feedback-text" class="text-xs text-gray-700 font-medium"></p>
+                    <button onclick="nextTriviaQuestion()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-xl text-xs transition">
+                        Siguiente Pregunta <i class="fa-solid fa-chevron-right ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- Resumen final de la Trivia -->
+                <div id="trivia-final-score" class="hidden text-center space-y-4 py-4 animate-fade-in">
+                    <span class="text-5xl">👑</span>
+                    <h4 class="font-display text-2xl font-bold text-indigo-900">¡Reto Trivia Completado!</h4>
+                    <p class="text-sm text-gray-600">Has conseguido <span id="trivia-final-points" class="font-bold text-indigo-600">0</span> puntos de 100 posibles.</p>
+                    <button onclick="restartTriviaGame()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl text-sm transition">
+                        Intentar de Nuevo
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="bg-purple-900 text-white mt-12 py-10 border-t border-purple-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">🌸</span>
+                        <h3 class="font-display text-xl font-bold">Floreciendo Juntas</h3>
+                    </div>
+                    <p class="text-purple-200 text-xs leading-relaxed">Una iniciativa y herramienta educativa lúdica pensada para acompañar y empoderar a las adolescentes durante una de las transiciones más bellas e importantes de su vida.</p>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="font-display font-semibold text-sm">Nuestros Módulos</h4>
+                    <ul class="text-purple-200 text-xs space-y-2">
+                        <li><a href="#" onclick="switchTab('cambios')" class="hover:text-white transition">Cambios Físicos y Emocionales</a></li>
+                        <li><a href="#" onclick="switchTab('cuerpo')" class="hover:text-white transition">Anatomía Interactiva Interna/Externa</a></li>
+                        <li><a href="#" onclick="switchTab('higiene')" class="hover:text-white transition">Higiene, Flora Genital y Menstruación</a></li>
+                        <li><a href="#" onclick="switchTab('juegos')" class="hover:text-white transition">Zona de Desafíos y Juegos</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="font-display font-semibold text-sm">Información Importante</h4>
+                    <p class="text-purple-200 text-xs leading-relaxed">
+                        Este sitio web tiene fines puramente educativos. Ante cualquier inquietud o dolor continuo en tu desarrollo, te recomendamos siempre hablar abiertamente con tus padres, cuidadores o un profesional de la medicina.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="border-t border-purple-800 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-purple-300">
+                <p>&copy; 2026 Taller Floreciendo Juntas. Todos los derechos reservados.</p>
+                <div class="flex space-x-4 mt-4 sm:mt-0">
+                    <span>Hecho con <i class="fa-solid fa-heart text-pink-500"></i> y educación</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Lógico de la Aplicación -->
+    <script>
+        // --- Navegación General de Pestañas ---
+        function switchTab(tabId) {
+            // Ocultar todos los contenidos de pestañas
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+            // Remover estado activo de botones de navegación
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-purple-700', 'bg-white', 'shadow-sm');
+                btn.classList.add('text-gray-600', 'hover:text-purple-700', 'hover:bg-purple-100');
+            });
+
+            // Mostrar la pestaña seleccionada
+            const targetTab = document.getElementById(`tab-${tabId}`);
+            if (targetTab) {
+                targetTab.classList.remove('hidden');
+            }
+
+            // Activar botón correspondiente
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-gray-600', 'hover:text-purple-700', 'hover:bg-purple-100');
+                activeBtn.classList.add('text-purple-700', 'bg-white', 'shadow-sm');
+            }
+
+            // Hacer scroll hacia arriba
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Navegación menú móvil
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // --- STREAMING_CHUNK: Configurando el Explorador Anatómico... ---
+        // --- Explorador Anatómico ---
+        const anatomyData = {
+            clitoris: {
+                title: "Clítoris",
+                desc: "Es un órgano pequeño situado en la parte superior de la vulva. Contiene miles de terminaciones nerviosas, lo que lo hace sumamente sensible al tacto. Su única función es proporcionar placer.",
+                icon: "✨"
+            },
+            labios: {
+                title: "Labios Mayores y Menores",
+                desc: "Son pliegues de piel que rodean y protegen la uretra y la abertura vaginal de bacterias externas. Tienen diferentes formas, tamaños y colores en cada persona, lo cual es perfectamente normal.",
+                icon: "🛡️"
+            },
+            uretra: {
+                title: "Uretra",
+                desc: "Es el pequeño conducto o abertura por donde sale la orina de tu vejiga. ¡Ojo! No tiene nada que ver con la menstruación ni las relaciones sexuales.",
+                icon: "💧"
+            },
+            vagina_ext: {
+                title: "Abertura Vaginal",
+                desc: "Es la puerta de entrada a la vagina. Por aquí sale la sangre durante la menstruación, se introduce un tampón o copa menstrual y, en el futuro, es el canal de parto si decides tener un bebé.",
+                icon: "🚪"
+            },
+            ovarios: {
+                title: "Ovarios",
+                desc: "Son dos glándulas del tamaño de una almendra. Su trabajo es albergar miles de óvulos (las células necesarias para la reproducción) y producir hormonas femeninas como el estrógeno.",
+                icon: "🥚"
+            },
+            trompas: {
+                title: "Trompas de Falopio",
+                desc: "Son dos tubos delgados que conectan cada ovario con el útero. Cada mes, un óvulo viaja a través de estas trompas esperando ser fertilizado.",
+                icon: "➰"
+            },
+            utero: {
+                title: "Útero (Matriz)",
+                desc: "Es un órgano muscular hueco y elástico del tamaño de una pera invertida. Es el lugar donde se desarrolla un bebé durante el embarazo. Si no hay embarazo, el útero expulsa su revestimiento (endometrio) mensualmente.",
+                icon: "🤍"
+            },
+            endometrio: {
+                title: "Endometrio",
+                desc: "Es la capa interna del útero. Cada mes se engrosa y se llena de nutrientes listos para albergar un posible óvulo fertilizado. Si no ocurre, se desprende y sale en forma de sangre: ¡la menstruación!",
+                icon: "🩸"
+            },
+            vagina_int: {
+                title: "Conducto Vaginal",
+                desc: "Es un canal elástico y musculoso que conecta el exterior del cuerpo (vulva) con el cuello del útero. Se estira y flexiona de forma increíble gracias a sus paredes elásticas.",
+                icon: "🛣️"
+            }
+        };
+
+        function switchAnatomyView(view) {
+            document.getElementById('anatomy-externa').classList.add('hidden');
+            document.getElementById('anatomy-interna').classList.add('hidden');
+            document.getElementById('btn-vista-externa').className = "px-4 py-3 rounded-xl font-bold text-sm flex items-center justify-center lg:justify-start gap-2 bg-white text-purple-700 hover:bg-purple-100 transition-all duration-200";
+            document.getElementById('btn-vista-interna').className = "px-4 py-3 rounded-xl font-bold text-sm flex items-center justify-center lg:justify-start gap-2 bg-white text-purple-700 hover:bg-purple-100 transition-all duration-200";
+
+            if (view === 'externa') {
+                document.getElementById('anatomy-externa').classList.remove('hidden');
+                document.getElementById('btn-vista-externa').className = "px-4 py-3 rounded-xl font-bold text-sm flex items-center justify-center lg:justify-start gap-2 bg-purple-600 text-white shadow-sm transition-all duration-200";
+            } else {
+                document.getElementById('anatomy-interna').classList.remove('hidden');
+                document.getElementById('btn-vista-interna').className = "px-4 py-3 rounded-xl font-bold text-sm flex items-center justify-center lg:justify-start gap-2 bg-purple-600 text-white shadow-sm transition-all duration-200";
+            }
+
+            // Reset del panel informativo
+            document.getElementById('anatomy-info-default').classList.remove('hidden');
+            document.getElementById('anatomy-info-display').classList.add('hidden');
+        }
+
+        function highlightAnatomy(partKey) {
+            const data = anatomyData[partKey];
+            if (!data) return;
+
+            document.getElementById('anatomy-info-default').classList.add('hidden');
+            document.getElementById('anatomy-info-display').classList.remove('hidden');
+
+            document.getElementById('anatomy-title').innerText = data.title;
+            document.getElementById('anatomy-desc').innerText = data.desc;
+            document.getElementById('anatomy-icon').innerText = data.icon;
+        }
+
+        // --- STREAMING_CHUNK: Configurando los Juegos Interactivos... ---
+        // --- SISTEMA DE JUEGOS ---
+        function selectGame(gameId) {
+            document.querySelectorAll('.game-container').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.game-selector-btn').forEach(btn => {
+                btn.className = "game-selector-btn px-6 py-3 rounded-full font-bold text-sm bg-white text-indigo-700 hover:bg-indigo-50 border border-indigo-100 transition-all";
+            });
+
+            document.getElementById(`container-${gameId}`).classList.remove('hidden');
+            document.getElementById(`btn-${gameId}`).className = "game-selector-btn px-6 py-3 rounded-full font-bold text-sm bg-indigo-600 text-white shadow-md transition-all";
+        }
+
+        // JUEGO 1: Mito o Realidad
+        const mitosQuestions = [
+            {
+                text: "No puedes bañarte ni lavarte el cabello cuando estás menstruando.",
+                isReal: false,
+                explanation: "¡Es un Mito total! Bañarse con agua tibia durante la menstruación es excelente, limpia tu cuerpo, relaja tus músculos y puede aliviar dolores menstruales de forma natural."
+            },
+            {
+                text: "Tener cambios repentinos de humor es algo totalmente normal en la pubertad.",
+                isReal: true,
+                explanation: "¡Realidad! Tus hormonas están reorganizando tu química cerebral y cuerpo, lo que genera sensibilidad. Identifica tus emociones y date espacio."
+            },
+            {
+                text: "El flujo vaginal diario de color blanco o transparente es señal de una infección.",
+                isReal: false,
+                explanation: "¡Falso, es un Mito! El flujo transparente o blanquecino sin mal olor es saludable e indica que la vagina está limpiándose a sí misma perfectamente."
+            },
+            {
+                text: "Cada persona comienza a experimentar la pubertad a una edad diferente.",
+                isReal: true,
+                explanation: "¡Exacto, es una Realidad! El reloj biológico de cada niña es único. Algunas inician a los 8 años y otras a los 13 o 14, y todas las opciones son saludables."
+            },
+            {
+                text: "La vagina debe lavarse internamente con duchas o sprays vaginales perfumados.",
+                isReal: false,
+                explanation: "¡Un gran Mito peligroso! La vagina se limpia sola internamente. El jabón perfumado o duchas dañan la flora natural de bacterias protectoras y causan infecciones."
+            }
+        ];
+
+        let currentMitoIndex = 0;
+        let mitoScore = 0;
+
+        function initMitoGame() {
+            currentMitoIndex = 0;
+            mitoScore = 0;
+            document.getElementById('mito-final-score').classList.add('hidden');
+            document.getElementById('mito-action-buttons').classList.remove('hidden');
+            document.getElementById('mito-feedback-box').classList.add('hidden');
+            showMitoQuestion();
+        }
+
+        function showMitoQuestion() {
+            const q = mitosQuestions[currentMitoIndex];
+            document.getElementById('mito-current-num').innerText = currentMitoIndex + 1;
+            document.getElementById('mito-question-text').innerText = q.text;
+            document.getElementById('mito-feedback-box').classList.add('hidden');
+            document.getElementById('mito-action-buttons').classList.remove('hidden');
+        }
+
+        function checkMitoAnswer(userAnswer) {
+            const q = mitosQuestions[currentMitoIndex];
+            document.getElementById('mito-action-buttons').classList.add('hidden');
+            const feedbackBox = document.getElementById('mito-feedback-box');
+            feedbackBox.classList.remove('hidden');
+
+            const isCorrect = (userAnswer === q.isReal);
+            if (isCorrect) {
+                mitoScore++;
+                document.getElementById('mito-feedback-icon').innerText = "🎉";
+                document.getElementById('mito-feedback-title').innerText = "¡Correcto!";
+                document.getElementById('mito-feedback-title').className = "font-bold text-sm text-emerald-600";
+            } else {
+                document.getElementById('mito-feedback-icon').innerText = "💡";
+                document.getElementById('mito-feedback-title').innerText = "Aprende un poco más:";
+                document.getElementById('mito-feedback-title').className = "font-bold text-sm text-purple-700";
+            }
+
+            document.getElementById('mito-feedback-desc').innerText = q.explanation;
+        }
+
+        function nextMitoQuestion() {
+            currentMitoIndex++;
+            if (currentMitoIndex < mitosQuestions.length) {
+                showMitoQuestion();
+            } else {
+                // Terminar juego
+                document.getElementById('mito-feedback-box').classList.add('hidden');
+                document.getElementById('mito-final-score').classList.remove('hidden');
+                document.getElementById('mito-correct-count').innerText = mitoScore;
+            }
+        }
+
+        function restartMitoGame() {
+            initMitoGame();
+        }
+
+        // --- STREAMING_CHUNK: Creando el Juego 'Arma tu Kit'... ---
+        // JUEGO 2: Arma tu Kit de Autocuidado
+        const kitData = {
+            toallita: {
+                title: "Toallas Sanitarias",
+                desc: "¡Excelente elección! Imprescindible en tu bolso por si la menstruación aparece sin avisar.",
+                recommended: true,
+                icon: "🩸"
+            },
+            jabon: {
+                title: "Jabón Neutro",
+                desc: "¡Muy útil! Sirve para lavar la vulva de forma muy suave cuando te bañas. No uses jabones perfumados.",
+                recommended: true,
+                icon: "🧼"
+            },
+            desodorante: {
+                title: "Desodorante suave",
+                desc: "¡Esencial! Con la pubertad, sudamos más. Un desodorante suave protege tu higiene personal diaria.",
+                recommended: true,
+                icon: "🧴"
+            },
+            perfume: {
+                title: "Perfumes Íntimos Fuertes",
+                desc: "❌ ¡Evítalo! Los perfumes alteran el pH y la flora vaginal, lo que suele causar fuertes irritaciones e infecciones.",
+                recommended: false,
+                icon: "🧪"
+            },
+            agua: {
+                title: "Botella de Agua",
+                desc: "¡Estupendo! Una buena hidratación ayuda a regular tu temperatura, refrescarte y favorece la digestión.",
+                recommended: true,
+                icon: "💧"
+            },
+            pantypack: {
+                title: "Calzón de Algodón extra",
+                desc: "¡Idea brillante! Un cambio de calzón es un salvavidas por si tienes un accidente con la menstruación o flujo en la escuela.",
+                recommended: true,
+                icon: "👙"
+            }
+        };
+
+        let chosenKitItems = [];
+
+        function toggleKitItem(itemKey) {
+            const data = kitData[itemKey];
+            const idx = chosenKitItems.indexOf(itemKey);
+
+            if (idx > -1) {
+                // Quitar del bolso
+                chosenKitItems.splice(idx, 1);
+            } else {
+                // Agregar al bolso
+                chosenKitItems.push(itemKey);
+            }
+
+            // Actualizar interfaz
+            updateKitUI(itemKey);
+        }
+
+        function updateKitUI(lastClickedKey) {
+            const container = document.getElementById('kit-bag-items');
+            container.innerHTML = '';
+
+            chosenKitItems.forEach(itemKey => {
+                const item = kitData[itemKey];
+                const badge = document.createElement('div');
+                badge.className = `px-3 py-1.5 rounded-full text-xs font-bold ${item.recommended ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'} animate-fade-in flex items-center gap-1`;
+                badge.innerHTML = `<span>${item.icon}</span> ${item.title}`;
+                container.appendChild(badge);
+            });
+
+            // Actualizar contador del Kit
+            const statusText = document.getElementById('kit-status');
+            if (chosenKitItems.length === 0) {
+                statusText.innerText = "Vacío. Elige elementos a la izquierda.";
+            } else {
+                statusText.innerText = `Llevas ${chosenKitItems.length} elementos seleccionados.`;
+            }
+
+            // Mostrar detalle del último pulsado
+            const lastItem = kitData[lastClickedKey];
+            const infoBox = document.getElementById('kit-info-box');
+            const infoTitle = document.getElementById('kit-info-title');
+            const infoDesc = document.getElementById('kit-info-desc');
+
+            infoBox.classList.remove('hidden');
+            infoTitle.innerText = lastItem.title;
+            infoTitle.className = `font-bold mb-1 ${lastItem.recommended ? 'text-emerald-700' : 'text-rose-700'}`;
+            infoDesc.innerText = lastItem.desc;
+        }
+
+        // --- STREAMING_CHUNK: Creando el motor lógico de la Trivia de Autoconocimiento... ---
+        // JUEGO 3: Trivia de Autoconocimiento
+        const triviaQuestions = [
+            {
+                question: "¿Qué es exactamente el flujo vaginal blanquecino o transparente?",
+                options: [
+                    "Una señal clara de que necesitas consultar a un médico inmediatamente.",
+                    "Un mecanismo normal y saludable de limpieza interna de tu vagina.",
+                    "Un residuo de suciedad por falta de higiene diaria."
+                ],
+                correctIndex: 1,
+                feedback: "¡Excelente! El flujo vaginal es el mecanismo con el que tu cuerpo mantiene tu vagina limpia y protegida de bacterias malas."
+            },
+            {
+                question: "¿Cuál es la forma correcta de limpiarse tras usar el inodoro?",
+                options: [
+                    "De atrás hacia adelante.",
+                    "De adelante hacia atrás.",
+                    "No importa la dirección."
+                ],
+                correctIndex: 1,
+                feedback: "¡Así se hace! Limpiarse siempre de adelante hacia atrás evita trasladar bacterias intestinales hacia la uretra y la vagina."
+            },
+            {
+                question: "¿A qué edad es normal que comience la pubertad en las niñas?",
+                options: [
+                    "Exactamente a los 11 años para todas.",
+                    "Únicamente entre los 15 y 18 años.",
+                    "Suele empezar entre los 8 y los 13 años, y cada cuerpo tiene su ritmo."
+                ],
+                correctIndex: 2,
+                feedback: "¡Genial! Cada flor crece a su propio ritmo y ambos extremos (8 o 13 años) son normales y sanos."
+            },
+            {
+                question: "¿Cuál es el órgano responsable de albergar los óvulos y producir estrógenos?",
+                options: [
+                    "Los Ovarios.",
+                    "El Útero.",
+                    "Las Trompas de Falopio."
+                ],
+                correctIndex: 0,
+                feedback: "¡Correcto! Los ovarios albergan los óvulos y producen hormonas como el estrógeno y la progesterona."
+            },
+            {
+                question: "¿Qué se debe lavar únicamente durante el baño diario de la zona íntima?",
+                options: [
+                    "La vagina de manera interna con duchas potentes.",
+                    "La vulva (parte externa de los genitales) con agua tibia y jabón neutro.",
+                    "No se debe lavar bajo ninguna circunstancia."
+                ],
+                correctIndex: 1,
+                feedback: "¡Fantástico! Lavar solo la vulva externa protege la microbiota vaginal encargada de protegerte de infecciones."
+            }
+        ];
+
+        let currentTriviaIndex = 0;
+        let triviaPoints = 0;
+
+        function initTriviaGame() {
+            currentTriviaIndex = 0;
+            triviaPoints = 0;
+            document.getElementById('trivia-final-score').classList.add('hidden');
+            document.getElementById('trivia-feedback-box').classList.add('hidden');
+            document.getElementById('trivia-points').innerText = "0";
+            showTriviaQuestion();
+        }
+
+        function showTriviaQuestion() {
+            const q = triviaQuestions[currentTriviaIndex];
+            document.getElementById('trivia-current-num').innerText = currentTriviaIndex + 1;
+            document.getElementById('trivia-question-text').innerText = q.question;
+            
+            // Actualizar barra de progreso
+            const progress = ((currentTriviaIndex + 1) / triviaQuestions.length) * 100;
+            document.getElementById('trivia-progress-bar').style.width = `${progress}%`;
+
+            const optionsContainer = document.getElementById('trivia-options');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((option, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3.5 rounded-xl border border-indigo-100 hover:bg-indigo-50 font-medium text-sm transition-all duration-200";
+                btn.innerText = option;
+                btn.onclick = () => selectTriviaOption(idx);
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('trivia-feedback-box').classList.add('hidden');
+        }
+
+        function selectTriviaOption(userIndex) {
+            const q = triviaQuestions[currentTriviaIndex];
+            
+            // Deshabilitar clicks de las opciones
+            document.querySelectorAll('#trivia-options button').forEach(btn => btn.disabled = true);
+
+            const feedbackBox = document.getElementById('trivia-feedback-box');
+            const feedbackText = document.getElementById('trivia-feedback-text');
+            feedbackBox.classList.remove('hidden');
+
+            const isCorrect = (userIndex === q.correctIndex);
+            if (isCorrect) {
+                triviaPoints += 20;
+                document.getElementById('trivia-points').innerText = triviaPoints;
+                feedbackText.innerHTML = `🎉 <span class="font-bold text-emerald-600">¡Correcto!</span> <br>${q.feedback}`;
+            } else {
+                feedbackText.innerHTML = `💡 <span class="font-bold text-amber-600">No te preocupes, aprendamos juntas:</span> <br>${q.feedback}`;
+            }
+        }
+
+        function nextTriviaQuestion() {
+            currentTriviaIndex++;
+            if (currentTriviaIndex < triviaQuestions.length) {
+                showTriviaQuestion();
+            } else {
+                // Final
+                document.getElementById('trivia-options').innerHTML = '';
+                document.getElementById('trivia-feedback-box').classList.add('hidden');
+                document.getElementById('trivia-final-score').classList.remove('hidden');
+                document.getElementById('trivia-final-points').innerText = triviaPoints;
+            }
+        }
+
+        function restartTriviaGame() {
+            initTriviaGame();
+        }
+
+        // Al cargar la página de inicio
+        window.onload = function() {
+            initMitoGame();
+            initTriviaGame();
+        };
+    </script>
+</body>
+</html>
